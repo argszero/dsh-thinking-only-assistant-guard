@@ -1,0 +1,61 @@
+{
+  "name": "@argszero/dsh-thinking-only-assistant-guard",
+  "version": "0.1.0",
+  "description": "Stop a session poisoned by a thinking-only assistant message: when a turn is interrupted while the model is still reasoning, the persisted assistant/message carries only reasoning blocks, and every later request is rejected with 400 INVALID_REQUEST 'The content field is a required field.'. Mounted on the public llm/stream waterfall, this plugin drops assistant history messages that would serialize to thinking blocks only, so both new and already-poisoned sessions keep working. Answers discussion #15613.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0 || >=0.2.3-alpha.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-thinking-only-assistant-guard.git"
+  },
+  "homepage": "https://github.com/argszero/dsh-thinking-only-assistant-guard#readme",
+  "bugs": {
+    "url": "https://github.com/argszero/dsh-thinking-only-assistant-guard/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "llm-stream",
+    "reasoning",
+    "interrupted",
+    "content-required"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "pretest": "tsc",
+    "prepublishOnly": "tsc",
+    "test": "node --test \"test/*.spec.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.3",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.2",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.5.0"
+  }
+}

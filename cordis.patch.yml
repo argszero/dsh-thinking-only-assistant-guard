@@ -1,0 +1,22 @@
+# The @argszero/dsh-thinking-only-assistant-guard bundle patch.
+#
+# It needs no deployment-specific config to mount. With no config it removes
+# assistant messages that would serialize to thinking blocks only from the
+# request, and leaves every other request untouched.
+#
+# What it does not do: it rewrites the request, never the session log. The
+# durable log keeps the intercepted turn, so the same message would come back
+# on the next request without the guard — the plugin repairs what the provider
+# is sent, not what the disk holds.
+#
+# Tune via a profile layer if desired:
+#
+#   - set:
+#       - id: thinking-only-assistant-guard
+#         config:
+#           observeOnly: false   # true = report what would be dropped, send unchanged
+#           warnLimit: 5         # bounded diagnostics; 0 silences them
+
+- insert:
+    - id: thinking-only-assistant-guard
+      name: '@argszero/dsh-thinking-only-assistant-guard'
